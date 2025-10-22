@@ -1,0 +1,52 @@
+Como realizar peticiones fetch
+
+1. Estructura de archivos
+
+projectName/
+    |
+    |--src/
+    |   |-- main.js
+    |   |-- services/
+    |           |----userService.js
+    |
+    |
+    |---public
+           |---index.html
+           |---services/
+                    |-----userService.js
+*Seguimos esta estructura y colocamos user.json dentro de public/data porque el navedador 
+solo puede acceder a archivos que el servidor web "sirve publicamente". Los archivos de /src
+no son accesibles directamente por el navegador: son solo para tu codigo fuente
+
+Los servidores bloquean el acceso a /src por dos motivos:
+1.Seguridad: para que nadie pueda ver nuestro codigo fuente ni configuracion interna
+2.Separacion de responsabilidades: src/ contiene nuestra logica, no nuestros recursos publicos
+
+Cuando ejecutamos fecth('.data/user.json')
+el navegador no busca el archivo en nuestro disco duro 
+Lo que hace es pedirle al servidor web la URL:
+http://localhost:5500/data/user.json
+
+Si el servidor no tiene un archivo data/user.json en la carpeta publica,
+responde con un 404--> "No se pudo cargar el listado de usuarios" o "Failed to fetch"
+
+2.Conceptos claves
+
+Elemento                    Explicacion
+async / await               fetch() devuelve una Promesa -> usamos await para esperar
+                            un resultado sin bloquear el flujo.Marcar a funcion como
+                            async permite usar await dentro.
+
+try / catch                 Envuelve el codigo que podria fallar
+                            si hay un error este salta el bloque
+                            catch sin romper la ejecucion
+
+fetch(url,{cache: 'no store'})      no store fuerza al navegadora no usar la cache del 
+                                    archivo user.json. Vemos cambios inmediatos durante
+                                    el desarrollo 
+
+return rs.json()            Convierte el cuerpo de la respuesta en un objeto JavaScript
+                            (Promesa que devolvemos con el await)
+
+type= "module" en html      Permite usar import/export y await a nivel superios. Sin esto,
+                            el navegador no entiende modulos ES6 ni top level await
