@@ -1,5 +1,5 @@
 'use strict'
-import { fetchUsers } from "./services/userService"
+import { fetchUsers } from "./services/userService.js"
 
 let usuarios = []
 let userContainer = document.getElementById("usuarios")
@@ -13,7 +13,7 @@ async function loadUsers(){
     usuarios.forEach((user) =>{
         console.log(user,'user')
         const newUser = document.createElement("p")
-        newUser.textContent = '${user.nombre}-${user.edad}-${user.dni}'
+        newUser.textContent = `${user.nombre}-${user.edad}-${user.dni}`
         userContainer.append(newUser)
     });
 
@@ -22,4 +22,5 @@ async function loadUsers(){
     }
 
 }
-await loadUsers
+
+await loadUsers()
